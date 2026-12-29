@@ -1,0 +1,22 @@
+#!/bin/bash
+# Kernel replay starts in an empty environment. The dependency diagnostic
+# and the negative tests are additional checks after that replay.
+set -euo pipefail
+umask 077
+sha256sum --quiet -c SHA256SUMS
+sha256sum --quiet -c hosthash
+python3 -IBS sourceCheck.py
+python3 -IBS confirm.py
+{
+ date -u +%FT%TZ
+ time bash fresh.sh Complete24 || { rc=$?; echo "fresh kernel replay failed, exit $rc"; exit "$rc"; }
+ date -u +%FT%TZ
+ echo 'PASS fresh kernel replay Complete24'
+} 2>&1 | tee logs/Complete24.fresh
+mapfile -t names <targets
+bash inspectProof Complete24 "${names[@]}" >new/walk.tsv
+python3 -IBS checkTrace.py new/walk.tsv | tee new/walk.summary
+bash collective Complete24
+bash controlTests | tee new/negative.summary
+sha256sum --quiet -c SHA256SUMS
+echo 'PASS verification'

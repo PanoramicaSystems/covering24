@@ -1,0 +1,34 @@
+2026-12-28T03:03:25Z
+Start comparison of independently created objects
+source modules 2523 of 2523 project artifacts 12615 bytes 8143072088
+differences {}
+PASS full non-shared files with identical SHA-256
+PASS 2523 individual replays in this build
+checked {'Victory': 2408, 'OrbitCount': 248, 'PartnerCount': 250, 'Local24': 288, 'Named24': 309, 'Final24': 2455, 'Review24': 2466, 'Complete24': 2523} negative sources 24
+literal files 1635 nonempty 1465 bytes 3565824784
+PASS
+project objects 12615 bytes 8143072088
+315cc22cf1c37722bae782e3dc0d005ddf5f6b2525da4d0cfe2bcd91121e22b9  new/objects.sha256
+2026-12-28T03:04:19Z
+Begin fresh control and proof audits
+PASS negative controls
+24 negative
+root Complete24 environment 5011
+project modules 2523 direct local edges 7728
+compiled declarations 36538
+theorem records 23224
+axiom declarations 0
+unsafe records 4
+partial records 144
+outside theorem dependency closure DomeTree Cover24.Dome.Tree.ctorIdx._impl
+outside theorem dependency closure ForaActions Cover24.Thin.Fora.Hand.ctorIdx._impl, Cover24.Thin.Fora.Twist.ctorIdx._impl
+outside theorem dependency closure Swatches Cover24.Junction.Swatch.ctorIdx._impl
+partial records outside theorem closure, see PARTIAL entries for names
+theorems and transitive dependencies 43957 in 2801 modules
+reachable axioms Classical.choice, Quot.sound, propext
+PASS compiled imports and collective theorem dependencies
+c7079ba7bc78cb4bd28c89d18e5daccad09944f26a0888c42688adb596d7ca64  new/walk.tsv
+d487e810452a781d0c2bae4bd5b90773cefd185280a2de8b0499229e299f914c  new/Complete24.declarations
+5298 SHA256SUMS
+PASS all core comparisons, negative controls, closure and proof audits
+2026-12-28T03:06:30Z

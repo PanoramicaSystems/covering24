@@ -1,0 +1,44 @@
+@[expose] def LeapsInBounds.CoveringDesign.IsCovering : (v : ℕ) → ℕ → ℕ → Finset (Finset (Fin v)) → Prop :=
+fun v k t B => (∀ b ∈ B, b.card = k) ∧ ∀ (T : Finset (Fin v)), T.card = t → ∃ b ∈ B, T ⊆ b
+@[expose] def LeapsInBounds.CoveringDesign.LowerBound : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun v k t m => ∀ (B : Finset (Finset (Fin v))), IsCovering v k t B → m ≤ B.card
+@[expose] def LeapsInBounds.CoveringDesign.UpperBound : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun v k t m => ∃ B, IsCovering v k t B ∧ B.card ≤ m
+Cover24.lower : LowerBound 16 7 3 24
+Cover24.lowerDirect : LowerBound 16 7 3 24
+Cover24.Belic.upper : UpperBound 16 7 3 24
+Cover24.atMost_iff (m : ℕ) : UpperBound 16 7 3 m ↔ 24 ≤ m
+Cover24.explicitMinimum :
+  IsLeast {m | ∃ B, ((∀ b ∈ B, b.card = 7) ∧ ∀ (T : Finset (Fin 16)), T.card = 3 → ∃ b ∈ B, T ⊆ b) ∧ B.card = m} 24
+Cover24.equality : coveringNumber 16 7 3 existsCover = 24
+Cover24.Frame.numberOfOrbits : Fintype.card Frame.Orbit = 109341
+Cover24.Frame.twoMarks : Frame.Pins.Classes (Fin 2) ≃ (i : Fin 109341) × Frame.Pins.Marks (Fin 2) i
+Cover24.Seam.realizesJoin {x y : Two.Pt} {X Y : Seam.Words} {n : ℕ} (d : x ≠ y) (f : Mark.Names x y)
+  (e : Seam.InTables n X Y) :
+  ∃! B,
+    Two.rows B (x, y) = B ∧
+      Nonempty (Seam.Duplex B n f X Y) ∧
+        Two.LocalLink x (Two.atPoint B x) ∧
+          Two.LocalLink y (Two.atPoint B y) ∧ Two.k B (x, y) = n ∧ Finset.card B + n = 20
+Cover24.Seam.exactMarkedJoins {x y : Two.Pt} (B : Two.Family) (d : x ≠ y) {h : Two.Pt} (a : h ≠ x) (b : h ≠ y) :
+  Two.LocalLink x (Two.atPoint B x) ∧ Two.LocalLink y (Two.atPoint B y) ∧ 5 ≤ Two.k B (x, y) ↔
+    ∃ f X Y j,
+      Seam.InTables (Two.k B (x, y)) X Y ∧
+        Nonempty (Seam.Duplex B (Two.k B (x, y)) f X Y) ∧ ↑(f j) = h ∧ ↑((Seam.rev f) j) = h
+Cover24.Frame.afterOrdinaryCeiling : Fintype.card Frame.Census.Remaining = 109335
+'Cover24.Frame.exactInventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Seam.exactJoins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Seam.exactMarkedJoins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Seam.realizesJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Frame.numberOfOrbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Frame.twoMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Frame.afterOrdinaryCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.lowerDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Belic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.atMost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.explicitMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Final24
+replayed Final24

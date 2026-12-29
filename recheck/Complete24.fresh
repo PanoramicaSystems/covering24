@@ -1,0 +1,8 @@
+2026-12-27T22:01:51Z
+replaying Complete24 with --fresh
+
+real	295m42.394s
+user	0m0.002s
+sys	0m0.004s
+2026-12-28T02:57:34Z
+PASS fresh kernel replay Complete24

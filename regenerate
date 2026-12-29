@@ -1,0 +1,22 @@
+#!/bin/bash
+# Run after inspecting the source archive. Each stage gets only its own
+# temporary directory, with no network or home directory inside the sandbox.
+set -euo pipefail
+umask 077
+mkdir -p new
+python3 -IBS sourceCheck.py --source
+sha256sum --quiet -c hosthash
+for step in reproduce reproduce01 reproduceMarks reproduceGrids reproduceFive reproduceSeven reproduceSix reproduceWeave scans reproduceStars reproduceFinish reproduceOrbit reproducePartners reproduceTurns;do
+ echo "$(date -u +%FT%TZ) $step"
+ if ! bash "$step" install >"new/$step.receipt" 2>&1;then
+   tail -n 20 "new/$step.receipt" >&2
+   exit 1
+ fi
+done
+sha256sum --quiet -c hosthash
+python3 -IBS sourceCheck.py
+python3 -IBS audit3.py
+python3 -IBS audit6.py
+python3 -IBS auditOrbit.py
+bash auditSymmetry
+echo "$(date -u +%FT%TZ) PASS regeneration"

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Run from the top level of an inspected, newly extracted archive.
+# Optional first argument = directory containing lean.zst and cache/.
+set -euo pipefail
+umask 077
+test "$#" -le 1
+for dir in obj logs deps/lib deps/lean deps/cache; do
+ if [[ -e $dir || -L $dir ]];then echo "expected fresh extraction, found $dir" >&2; exit 2;fi
+done
+sha256sum --quiet -c SHA256SUMS
+python3 -IBS sourceCheck.py --source
+python3 -IBS auditReceipt.py
+python3 -IBS origins.py
+sha256sum --quiet -c hosthash
+bash bootstrap "$@" 2>&1 | tee new/bootstrap.log
+bash regenerate 2>&1 | tee new/regenerate.log
+sha256sum --quiet -c SHA256SUMS
+bash compile
+bash verify

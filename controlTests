@@ -1,0 +1,24 @@
+#!/bin/bash
+# A missing import, timeout or unrelated compiler failure is not a pass.
+set -euo pipefail
+umask 077
+mkdir -p new/controls
+for m in $(cat negative);do
+ [[ $m =~ ^Bad[A-Za-z0-9_]+$ ]]
+ result="new/controls/$m.log"
+ if bash try "$m" >"$result" 2>&1;then echo "$m unexpectedly passed"; exit 1; fi
+ if [[ $(grep -c 'error' "$result") != 1 ]] ||
+    ! grep -qE 'is false|error: \(kernel\) application type mismatch' "$result";then
+   head -c 800 "$result"
+   echo "$m did not reach the expected failure"
+   exit 1
+ fi
+ echo "rejected $m"
+done
+grep -q 'is false' new/controls/BadBelic.log
+grep -q 'h6_4' new/controls/BadInventory.log
+grep -q 'destination doubled plan' new/controls/BadTied.log
+grep -q 'Catalogue.another' new/controls/BadKey.log
+grep -q "List.reverse Seven.product.right" new/controls/BadReverse.log
+grep -q "chosen 2 0).testBit 3279" new/controls/BadSecondName.log
+echo 'PASS negative controls'

@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+bash iso --tmpfs /tmp --ro-bind "$PWD/InspectProof.lean" /work/InspectProof.lean --ro-bind "$PWD/deps/lean" /lean --ro-bind "$PWD/deps/lib" /libm --ro-bind "$PWD/obj" /obj --setenv LEAN_NUM_THREADS 1 /bin/bash -ec '
+lean -c InspectProof.c InspectProof.lean
+leanc -O2 -o /tmp/trace InspectProof.c
+export LEAN_PATH=/obj:/libm
+export LD_LIBRARY_PATH=/lean/lib/lean:/lean/lib
+/tmp/trace "$@"
+' bash "$@"

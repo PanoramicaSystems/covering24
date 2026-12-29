@@ -1,0 +1,11 @@
+#!/bin/bash
+# Compile and run an independent inventory of the recorded declarations.
+set -euo pipefail
+umask 077
+root=${1:-Complete24}
+[[ "$root" =~ ^[A-Za-z0-9_]+$ ]]
+mkdir -p new
+python3 -IBS allModules.py "$root" >"new/$root.modules"
+mapfile -t mods <"new/$root.modules"
+bash allProofs "$root" "${mods[@]}" >"new/$root.declarations"
+python3 -IBS checkAll.py "new/$root.declarations" | tee "new/$root.declarationSummary"

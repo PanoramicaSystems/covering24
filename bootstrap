@@ -1,0 +1,25 @@
+#!/bin/bash
+# Use a fresh extraction. A local directory containing lean.zst and cache/
+# can be passed as the first argument to avoid the public downloads.
+set -euo pipefail
+umask 077
+if [[ $# -gt 1 ]]; then exit 2; fi
+test ! -e deps/lean && test ! -e deps/lib || exit 2
+mkdir deps/cache
+if [[ $# -eq 1 ]];then
+ cp -- "$1/lean.zst" deps/lean.zst
+ while read -r digest name;do
+   if [[ $name == lean.zst ]];then continue;fi
+   [[ $name =~ ^cache/[0-9a-f]{16}\.ltar$ ]]
+   cp -- "$1/$name" "deps/$name"
+ done <deps/binaries.sha256
+else
+ (cd deps
+  curl -q --proto '=https' -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o lean.zst
+  python3 -IBS ../fetchpins.py)
+fi
+(cd deps;sha256sum --quiet -c binaries.sha256)
+mkdir deps/lean
+bash box --ro-bind "$PWD/deps/lean.zst" /a --bind "$PWD/deps/lean" /l tar --zstd -xf /a -C /l --strip-components=1 --no-same-owner
+bash libsetup
+echo 'PASS pinned dependencies'

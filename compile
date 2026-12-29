@@ -1,0 +1,23 @@
+#!/bin/bash
+# A stopped compile may be resumed in its own unchanged build tree.
+set -euo pipefail
+umask 077
+sha256sum --quiet -c SHA256SUMS
+python3 -IBS sourceCheck.py
+mkdir -p obj logs new
+jobs=${JOBS:-2}
+[[ $jobs =~ ^[1-9][0-9]*$ ]]
+if [[ $jobs -eq 1 ]] || [[ ! -r /sys/fs/cgroup/memory.stat ]]; then
+ python3 -IBS - <<'PY' >new/buildOrder
+import json,sys,pathlib
+sys.path.insert(0,str(pathlib.Path.cwd()))
+import graph
+for name in json.load(open('SOURCES.json'))['modules']:
+    if not graph.done(name):print(name)
+PY
+ mapfile -t names <new/buildOrder
+ bash build.sh "${names[@]}" 2>&1 | tee -a new/build.log
+else
+ python3 -IBS planbuild.py "$jobs" Complete24 2>&1 | tee -a new/build.log
+fi
+python3 -IBS confirm.py

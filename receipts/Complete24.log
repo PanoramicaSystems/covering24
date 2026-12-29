@@ -1,0 +1,46 @@
+Cover24.formal24 :
+  LowerBound 16 7 3 24 ∧
+    UpperBound 16 7 3 24 ∧
+      coveringNumber 16 7 3 existsCover = 24 ∧
+        Fintype.card Frame.Orbit = 109341 ∧ Fintype.card Frame.Partners.Classes = 140057
+Cover24.Frame.markedFamily {x y h : Two.Pt} (d : x ≠ y) (a : h ≠ x) (b : h ≠ y) (L : Two.Family) :
+  Two.LocalLink x L ∧ 5 ≤ (Two.atPoint L y).card ↔
+    ∃! k, Frame.Turns.Accepted Frame.Turns.chosen k ∧ Frame.Turns.Draws x y h L k
+Cover24.Frame.markedFamilyBound {x y h : Two.Pt} (d : x ≠ y) (a : h ≠ x) (b : h ≠ y) (L : Two.Family) :
+  (Two.LocalLink x L ∧ 5 ≤ (Two.atPoint L y).card ∧ ∀ (z : Two.Pt), z ≠ x → z ≠ h → (Two.atPoint L z).card ≤ 5) ↔
+    ∃! k, Frame.Turns.Accepted Frame.Turns.afterBound k ∧ Frame.Turns.Draws x y h L k
+Cover24.Frame.localSizes :
+  Fintype.card Frame.Orbit = 109341 ∧
+    Fintype.card Frame.Census.Remaining = 109335 ∧
+      Fintype.card Frame.Partners.Classes = 140057 ∧
+        Fintype.card Frame.Turns.Orbits = 1629265 ∧ Fintype.card Frame.Turns.Remaining = 1581293
+Cover24.explicitMinimum :
+  IsLeast {m | ∃ B, ((∀ b ∈ B, b.card = 7) ∧ ∀ (T : Finset (Fin 16)), T.card = 3 → ∃ b ∈ B, T ⊆ b) ∧ B.card = m} 24
+Cover24.transfer : Two.Transfer
+Cover24.Seam.exactMarkedJoins {x y : Two.Pt} (B : Two.Family) (d : x ≠ y) {h : Two.Pt} (a : h ≠ x) (b : h ≠ y) :
+  Two.LocalLink x (Two.atPoint B x) ∧ Two.LocalLink y (Two.atPoint B y) ∧ 5 ≤ Two.k B (x, y) ↔
+    ∃ f X Y j,
+      Seam.InTables (Two.k B (x, y)) X Y ∧
+        Nonempty (Seam.Duplex B (Two.k B (x, y)) f X Y) ∧ ↑(f j) = h ∧ ↑((Seam.rev f) j) = h
+Cover24.Frame.Partners.counts :
+  Fintype.card (Frame.Partners.Meeting 5) = 136778 ∧
+    Fintype.card (Frame.Partners.Meeting 6) = 3245 ∧ Fintype.card (Frame.Partners.Meeting 7) = 34
+Cover24.Frame.leastInventory {J : Type} [Fintype J] (x : Two.Pt) (R : J → LeapsInBounds.Proofs.Inventory.Masks)
+  (h : Frame.CoversAt x R) : 109341 ≤ Fintype.card J
+Cover24.Frame.tiedOmission (x : Two.Pt) : ¬Frame.CoversAt x fun j => Frame.Spectrum.item ↑(Frame.overwrite 7493 7494 j)
+Cover24.Frame.Partners.serves_iff {J : Type} {x y h : Two.Pt} (d : x ≠ y) (a : h ≠ x) (b : h ≠ y)
+  (f : J → Frame.Partners.Slot) : Frame.Partners.Serves x y h f ↔ Function.Surjective f
+Cover24.Frame.Partners.leastMarked {J : Type} {x y h : Two.Pt} [Fintype J] (d : x ≠ y) (a : h ≠ x) (b : h ≠ y)
+  (f : J → Frame.Partners.Slot) (H : Frame.Partners.Serves x y h f) : 140057 ≤ Fintype.card J
+'Cover24.lowerDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.explicitMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Frame.Partners.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Junction.dictionarySizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.formal24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover24.Frame.localSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Complete24
+replayed Complete24
